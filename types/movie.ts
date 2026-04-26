@@ -1,0 +1,45 @@
+export interface Movie {
+  id: number;
+  title: string;
+  original_title?: string;
+  overview: string;
+  poster_path: string | null;
+  backdrop_path: string | null;
+  release_date: string;
+  genre_ids: number[];
+  vote_average: number;
+  vote_count: number;
+  popularity: number;
+  runtime?: number;
+  genres?: { id: number; name: string }[];
+  images?: {
+    backdrops: { file_path: string }[];
+    posters: { file_path: string }[];
+  };
+}
+
+export interface MovieListResponse {
+  page: number;
+  results: Movie[];
+  total_pages: number;
+  total_results: number;
+}
+
+export interface Genre {
+  id: number;
+  name: string;
+}
+
+export interface Theater {
+  id: string;
+  name: string;
+  location: string;
+  times: string[];
+}
+
+export interface Seat {
+  row: string;
+  col: number;
+  status: "available" | "occupied" | "selected";
+  price: number;
+}
